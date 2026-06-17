@@ -5,9 +5,9 @@ export default function App() {
   const [selectedPackage, setSelectedPackage] = useState("");
 
   const packages = [
-    ["2 Bottles", "1 Month Dosage", "GHS 790"],
-    ["4 Bottles", "2 Months Dosage", "GHS 1,390"],
-    ["6 Bottles", "3 Months Dosage", "GHS 1,900"],
+    ["2 Bottles", "1 Month Dosage", "GHS 690"],
+    ["4 Bottles", "2 Months Dosage", "GHS 1,290"],
+    ["6 Bottles", "3 Months Dosage", "GHS 2000"],
     
   ];
 
@@ -17,23 +17,7 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
-  const handleFormSubmit = async (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(e.target);
-    formData.append("form-name", "moriphyl-order");
-    formData.append("selected_package", selectedPackage);
-
-    await fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(formData).toString(),
-    });
-
-    setPage("thankyou");
-    window.scrollTo(0, 0);
-  };
-
+  
   if (page === "thankyou") {
     return (
       <div style={pageStyle}>
@@ -53,11 +37,18 @@ export default function App() {
         <h1>Complete Your Order</h1>
 
         <form
-          name="moriphyl-order"
-          method="POST"
-          data-netlify="true"
-          onSubmit={handleFormSubmit}
-        >
+  action="https://formsubmit.co/manuamodu22@gmail.com"
+  method="POST"
+>  <input type="hidden" name="_subject" value="New Moriphyll Order" />
+
+        <input type="hidden" name="_captcha" value="false" />
+
+        <input
+  type="hidden"
+  name="_next"
+  value="https://otikoherbal.com"
+/>
+
           <input type="hidden" name="form-name" value="moriphyl-order" />
           <input type="hidden" name="selected_package" value={selectedPackage} />
 
@@ -67,13 +58,21 @@ export default function App() {
           <input name="delivery_address" required placeholder="Delivery Address / Location" style={inputStyle} />
           <input name="quantity" required type="number" placeholder="Quantity" style={inputStyle} />
 
-          <button type="submit" style={buttonStyle}>
-            Submit Order
-          </button>
-        </form>
-      </div>
-    );
-  }
+          <button
+            type="submit"
+             style={buttonStyle}
+            onClick={() => {
+             if (window.fbq) {
+           window.fbq("track", "Lead");
+           }
+          }}
+            >
+          Submit Order
+            </button>
+           </form>
+          </div>
+          );
+            }
 
   return (
     <>
@@ -82,11 +81,37 @@ export default function App() {
         Stop paying ridiculous prices for herbs that should be affordable. The only reason it cost more is because marketers keep adding their greedy markup. Today, you get the real deal: 6 packs for the price of 6.
       </div>
 
-      <div style={{ fontFamily: "Arial", textAlign: "center", marginTop: "90px" }}>
+      <div
+  style={{
+    fontFamily: "Arial",
+    textAlign: "center",
+    paddingTop: "120px",
+  }}
+>
         {/* MAIN HEADLINE */}
-       <section style={{ background: "#fff", padding: "25px 20px" }}>
-  <p style={greenText}>Negative to HIV/AIDS in 3 Months with only 3 Bottles of Moriphyll capsules, this Capsule will Clear your Viral load and Restore your CD4 Level Naturally in 3 months or less depending on your viral load!</p>
+     <section
+  style={{
+    background: "#fff",
+    padding: "20px",
+  }}
+>
+  <p
+    style={{
+      color: "green",
+      fontSize: "18px",
+      lineHeight: "1.7",
+      maxWidth: "900px",
+      margin: "0 auto",
+      textAlign: "center",
+      fontWeight: "bold",
+    }}
+  >
+    Negative to HIV/AIDS in 3 Months with only 2 Bottles of Moriphyll capsules,
+    this Capsule will Clear your Viral load and Restore your CD4 Level Naturally
+    in 3 months or less depending on your viral load!
+  </p>
 </section>
+
 
         {/* CERTIFICATION LOGO IMAGE */}
         <section style={{ background: "#fff", padding: "25px 20px" }}>
@@ -213,11 +238,12 @@ const fixedHeader = {
   left: 0,
   width: "100%",
   background: "#fff",
-  padding: "12px 10px",
+  padding: "15px",
   textAlign: "center",
   fontWeight: "bold",
   color: "green",
-  fontSize: "16px",
+  fontSize: "14px",
+  lineHeight: "1.5",
   zIndex: 1000,
   boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
 };
@@ -270,11 +296,11 @@ const redHeadline = {
 const greenText = {
   color: "green",
   fontSize: "22px",
-  lineHeight: "1.5",
+  lineHeight: "1.8",
   maxWidth: "900px",
   margin: "0 auto",
+  textAlign: "center",
 };
-
 const flexWrap = {
   display: "flex",
   justifyContent: "center",
